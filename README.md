@@ -4,6 +4,10 @@
 ![Type](https://img.shields.io/badge/Type-Static%20Web%20Application-05a58b)
 ![Data](https://img.shields.io/badge/Data-Local%20Excel%20Processing-orange)
 
+## Live Website
+
+[Open the NIC Issues Dashboard](https://trek2terminal.github.io/NIC-Issues-Dashboard/)
+
 A professional, browser-based operations dashboard for reviewing NIC installation field issues. Upload an `.xlsx` or `.xls` field activity workbook to transform issue records into KPIs, status and category charts, resolution trends, recent activity, and a searchable, filterable record table.
 
 The application is fully client-side: workbook data is parsed and analyzed in the browser. It does not send the uploaded file to an application server or database.
@@ -12,6 +16,7 @@ The application is fully client-side: workbook data is parsed and analyzed in th
 
 ## Table of Contents
 
+- [Live Website](#live-website)
 - [Dashboard Preview](#dashboard-preview)
 - [Why This Dashboard Exists](#why-this-dashboard-exists)
 - [Key Features](#key-features)
