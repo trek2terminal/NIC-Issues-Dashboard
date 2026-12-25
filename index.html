@@ -3702,34 +3702,40 @@
     function createDemoRows() {
       const today = new Date();
       const records = [
-        [2, 'Network Connectivity', 'Router commissioning', 'Intermittent connectivity after router commissioning', 'Portal access interrupted during peak hours', 'Re-seated uplink cable and checked signal levels', 'Stable connection confirmed during follow-up', 'A. Kumar', 1, 1, '2', 'Completed'],
-        [5, 'Power Supply', 'UPS installation', 'UPS battery does not retain charge during load test', 'Site equipment may shut down during power fluctuation', 'Logged battery readings and isolated the backup unit', 'Replacement battery requested from vendor', 'R. Das', 1, 0, '1', 'Pending'],
-        [9, 'Biometric Device', 'Device enrollment', 'Fingerprint reader is not detected by the workstation', 'User enrollment is delayed', 'Reinstalled device driver and tested another USB port', 'Device recognized; monitoring for recurrence', 'S. Devi', 1, 1, '1', 'In Progress'],
-        [13, 'Network Connectivity', 'LAN configuration', 'Network port is active but no DHCP address is assigned', 'Installation validation cannot complete', 'Verified switch port and escalated VLAN configuration', 'Awaiting network team confirmation', 'M. Singh', 1, 0, '2', 'In Progress'],
-        [18, 'Printer', 'Printer setup', 'Printer output has faded text on the right side', 'Printed forms are difficult to read', 'Cleaned print head and ran calibration page', 'Print quality restored', 'P. Nair', 1, 1, '1', 'Completed'],
-        [22, 'Workstation', 'Desktop configuration', 'Workstation restarts during software installation', 'Setup takes longer than planned', 'Checked event log and updated system firmware', 'System stable after firmware update', 'T. Roy', 1, 1, '2', 'Completed'],
-        [27, 'Power Supply', 'Earthing inspection', 'Earth resistance reading is above the recommended range', 'Electrical safety check cannot be signed off', 'Repeated measurement with calibrated tester', 'Site electrician visit has been scheduled', 'A. Kumar', 1, 0, '2', 'Pending'],
-        [31, 'Biometric Device', 'Device enrollment', 'Device clock drifts after a workstation restart', 'Attendance timestamps may be inaccurate', 'Enabled network time sync and recorded test results', 'Awaiting site review of the next-day readings', 'S. Devi', 1, 0, '1', 'Under Review'],
-        [36, 'Application', 'Application configuration', 'Application shows a blank dashboard after login', 'Operator cannot access installation records', 'Cleared cached session and checked service status', 'Application loaded; root cause being monitored', 'R. Das', 1, 1, '2', 'In Progress'],
-        [42, 'Network Connectivity', 'Wi-Fi coverage', 'Wireless signal drops near the records counter', 'Staff must move closer to the access point', 'Mapped signal strength at the counter and nearby rooms', 'Access point repositioning proposed', 'M. Singh', 1, 0, '2', 'Pending'],
-        [47, 'Printer', 'Printer setup', 'Printer is not listed after a workstation replacement', 'Daily reports cannot be printed locally', 'Checked network reachability and re-added printer queue', 'Printer queue restored and test page printed', 'P. Nair', 1, 1, '1', 'Completed'],
-        [53, 'Workstation', 'Peripheral setup', 'Keyboard keys intermittently fail during data entry', 'Record entry is slowed down', 'Tested spare keyboard and inspected USB connection', 'Spare keyboard installed', 'T. Roy', 1, 1, '1', 'Completed'],
-        [59, 'Application', 'Application configuration', 'User account cannot access the installation module', 'One operator cannot submit field updates', 'Verified role assignment with local administrator', 'Access review is pending approval', 'S. Devi', 1, 0, '1', 'On Hold'],
-        [64, 'Power Supply', 'UPS installation', 'UPS emits an alert when switching to battery mode', 'Backup operation needs validation', 'Captured alert code and tested with a reduced load', 'Vendor diagnostics requested', 'A. Kumar', 1, 0, '2', 'In Progress'],
-        [70, 'Network Connectivity', 'LAN configuration', 'Network cable connector is loose at the patch panel', 'Connection is unstable during testing', 'Re-terminated connector and secured cable routing', 'Connection verified across repeated tests', 'M. Singh', 1, 1, '1', 'Completed'],
-        [76, 'Biometric Device', 'Device enrollment', 'Enrollment takes several attempts for some users', 'Enrollment queue is moving slowly', 'Adjusted sensor placement and demonstrated cleaning steps', 'Staff feedback requested after routine use', 'S. Devi', 1, 0, '2', 'Under Review'],
-        [83, 'Workstation', 'Desktop configuration', 'Required browser update is blocked by limited disk space', 'Portal compatibility update is delayed', 'Removed temporary setup files and checked storage usage', 'Update completed and portal verified', 'T. Roy', 1, 1, '1', 'Completed'],
-        [90, 'Application', 'Data synchronization', 'New records are visible only after a manual refresh', 'Operators may not see the latest field updates', 'Checked sync interval and captured browser console details', 'Issue forwarded for application review', 'R. Das', 1, 0, '1', 'Pending'],
-        [98, 'Printer', 'Printer setup', 'Scanner feeder pulls multiple pages at once', 'Document digitization needs manual handling', 'Cleaned feed rollers and tested with mixed page sizes', 'Feeder working; monitor during normal workload', 'P. Nair', 1, 1, '1', 'In Progress'],
-        [107, 'Power Supply', 'Electrical inspection', 'Power socket is loose behind the installation desk', 'Equipment connection may be interrupted', 'Moved devices to a safe outlet and marked the socket', 'Repair awaiting facilities team', 'A. Kumar', 1, 0, '2', 'Pending'],
-        [116, 'Network Connectivity', 'Router commissioning', 'Router status light indicates repeated WAN reconnects', 'Remote support sessions are interrupted', 'Checked cable seating and collected uptime readings', 'Monitoring continues after provider escalation', 'M. Singh', 1, 0, '2', 'In Progress'],
-        [126, 'Workstation', 'Peripheral setup', 'Webcam image is too dark for remote verification', 'Remote checks take longer to complete', 'Adjusted camera position and checked available lighting', 'Lighting improvement recommended to site team', 'T. Roy', 0, 0, '1', 'Other'],
-        [137, 'Application', 'Application configuration', 'Session expires while a long installation form is open', 'Operators may need to re-enter form details', 'Reproduced with a sample form and documented steps', 'Awaiting application team assessment', 'R. Das', 1, 0, '1', 'Pending'],
-        [149, 'Biometric Device', 'Device enrollment', 'Biometric unit loses connection after prolonged idle time', 'Device availability is inconsistent', 'Checked cable seating and recorded idle-time behavior', 'Firmware review scheduled with the support team', 'S. Devi', 1, 0, '2', 'In Progress']
+        [0, 'Consumer Cooperation / Objection', 'NIC Installation', 'Consumer declined NIC installation during the visit', 'Installation could not proceed at this premises', 'Field team explained the NIC replacement purpose and benefits', 'Awaiting consumer decision on a revisit', 1, 0, 'Pending'],
+        [2, 'Consumer / Site Availability & Access', 'NIC Installation', 'Consumer was not available at home during the scheduled visit', 'Installation needs another visit', 'Team recorded the visit and planned a follow-up', 'Revisit pending', 2, 0, 'Pending'],
+        [4, 'Consumer Awareness / Communication', 'NIC Installation', 'Consumer asked why NIC replacement was required', 'Work paused while the consumer sought clarification', 'Team explained the replacement process and benefits', 'NIC installation completed', 42, 42, 'Completed'],
+        [6, 'Consumer Cooperation / Objection', 'NIC Installation', 'Consumer requested additional time before permitting installation', 'Visit could not be completed as scheduled', 'Team leader discussed the concern and offered a follow-up', 'Follow-up discussion in progress', 63, 41, 'In Progress'],
+        [8, 'Authorization / Documentation', 'NIC Installation', 'Consumer asked to see the authorization letter', 'Installation was delayed for verification', 'Team showed the authorization and project details', 'NIC installation completed', 44, 44, 'Completed'],
+        [11, 'Technical / Meter / Network Issue', 'NIC Installation', 'Faulty meter identified before NIC installation', 'Installation cannot be completed through the current process', 'Issue recorded and referred for the required meter check', 'Pending technical review', 1, 0, 'Pending'],
+        [14, 'Billing / Consumption Concern', 'NIC Installation', 'Consumer raised a concern about a possible bill increase', 'Installation was paused while the billing concern was discussed', 'Team explained the NIC replacement and billing query process', 'NIC installation completed', 84, 84, 'Completed'],
+        [18, 'Consumer / Site Availability & Access', 'NIC Installation', 'Premises were locked when the field team arrived', 'No access to the installation point', 'Team recorded the visit and arranged a revisit', 'Revisit pending', 5, 0, 'Pending'],
+        [21, 'Technical / Meter / Network Issue', 'NIC Installation', 'NIC barcode could not be scanned on the first attempt', 'Installation record could not be submitted immediately', 'Team checked the scanner and coordinated with support', 'Barcode scanned and installation completed', 58, 58, 'Completed'],
+        [24, 'Field Safety / Security & Hostility', 'NIC Installation', 'Field team reported a safety concern at the site', 'Work paused to protect the team', 'Concern escalated to the appropriate supervisor', 'Awaiting a safe follow-up plan', 3, 0, 'Pending'],
+        [28, 'Consumer Cooperation / Objection', 'NIC Installation', 'Consumer did not initially permit the team to enter', 'Installation was delayed', 'Team clarified the official purpose of the visit', 'Consumer discussion is ongoing', 30, 22, 'In Progress'],
+        [33, 'Technical / Meter / Network Issue', 'NIC Installation', 'Meter was difficult to access because of surrounding wiring', 'Installation work was delayed', 'Team checked the meter area and arranged safe access', 'NIC installation completed', 51, 51, 'Completed'],
+        [38, 'Other / Review Required', 'NIC Installation', 'Reason for the missed installation was not recorded', 'Record needs clarification before the next visit', 'Follow-up details requested from the field team', 'Pending record review', 1, 0, 'Pending'],
+        [44, 'Public / Local Interference', 'NIC Installation', 'Crowding near the installation point interrupted field work', 'Team could not work safely at the planned location', 'Team coordinated locally and shifted to another area', 'NIC installation completed after the delay', 24, 24, 'Completed'],
+        [52, 'Consumer Cooperation / Objection', 'NIC Installation', 'Consumer was hesitant about the NIC replacement', 'Installation was delayed while concerns were addressed', 'Team leader explained the process and answered questions', 'Awaiting consumer confirmation', 18, 0, 'Pending'],
+        [61, 'Environmental / Site Condition', 'NIC Installation', 'Heavy rain interrupted the planned installation work', 'Site work was paused due to weather', 'Team suspended work and scheduled a safer return visit', 'NIC installation completed on the follow-up', 36, 36, 'Completed'],
+        [73, 'Utility Readiness / Coordination', 'NIC Installation', 'Required utility support was not available at the site', 'Installation could not proceed as planned', 'Team coordinated with the division for support', 'NIC installation completed after coordination', 26, 26, 'Completed'],
+        [86, 'Technical / Meter / Network Issue', 'NIC Installation', 'Meter module was not available at the installation point', 'NIC installation could not be completed', 'Team recorded the issue and coordinated module availability', 'Module follow-up in progress', 45, 28, 'In Progress'],
+        [100, 'Consumer / Site Availability & Access', 'NIC Installation', 'Commercial premises were closed during the visit', 'Installation needs to be rescheduled', 'Team noted the closure and planned another visit', 'Revisit pending', 12, 0, 'Pending'],
+        [115, 'Consumer Awareness / Communication', 'NIC Installation', 'Consumer had not received an SMS about the NIC replacement', 'Consumer wanted confirmation before proceeding', 'Team explained the activity and verification process', 'NIC installation completed', 63, 63, 'Completed'],
+        [130, 'Consumer Cooperation / Objection', 'NIC Installation', 'Consumer declined installation until a family member could be consulted', 'Work could not proceed during this visit', 'Team documented the request and planned a revisit', 'Awaiting consumer confirmation', 7, 0, 'Pending'],
+        [148, 'Internal Team / Resource Issue', 'NIC Installation', 'Field team lacked a required installation tool', 'Team could not complete the planned work', 'Additional toolkit arranged through the team', 'NIC installation completed', 33, 33, 'Completed'],
+        [166, 'Billing / Consumption Concern', 'NIC Installation', 'Consumer raised a billing concern during the NIC visit', 'Installation was paused for clarification', 'Team referred the billing query for appropriate follow-up', 'Billing discussion in progress', 37, 21, 'In Progress'],
+        [185, 'Consumer Cooperation / Objection', 'NIC Installation', 'Consumer asked for proof of NIC installation', 'Installation was delayed pending proof requirements', 'Team explained the receipt process and provided the available details', 'NIC installation completed', 28, 28, 'Completed'],
+        [205, 'Consumer / Site Availability & Access', 'NIC Installation', 'No adult or authorized person was available at the premises', 'Installation could not be completed during the visit', 'Team recorded the visit and scheduled a return', 'Revisit pending', 3, 0, 'Pending'],
+        [225, 'Consumer Awareness / Communication', 'NIC Installation', 'Consumer asked about the purpose of NIC replacement', 'Work paused for an explanation', 'Team leader explained the purpose, process and benefits', 'NIC installation completed', 93, 93, 'Completed'],
+        [250, 'Consumer Cooperation / Objection', 'NIC Installation', 'Consumer did not permit the field team to begin work', 'Installation was delayed', 'Team explained the official activity and recorded the outcome', 'Follow-up pending', 15, 0, 'Pending'],
+        [275, 'Technical / Meter / Network Issue', 'NIC Installation', 'Non-JNJ meter found at the installation site', 'NIC installation could not proceed at this site', 'Team documented the meter type and referred the site for review', 'Awaiting site eligibility review', 59, 0, 'Pending'],
+        [280, 'Consumer / Site Availability & Access', 'NIC Installation', 'Construction work prevented safe access to the meter', 'Installation was delayed', 'Team arranged to revisit after site work is complete', 'NIC installation completed on follow-up', 27, 27, 'Completed'],
+        [282, 'Consumer Cooperation / Objection', 'NIC Installation', 'Consumer concern about consumption remained unresolved at the visit', 'Installation was delayed', 'Team leader provided an explanation and noted the remaining questions', 'Follow-up discussion in progress', 54, 31, 'In Progress']
       ];
 
       return records.map((record, index) => {
-        const [daysAgo, classification, activity, description, impact, action, resolution, attendedBy, raised, resolved, staff, status] = record;
+        const [daysAgo, classification, activity, description, impact, action, resolution, raised, resolved, status] = record;
         const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - daysAgo);
         return {
           [COLUMNS.serial]: `DEMO-${String(index + 1).padStart(3, '0')}`,
@@ -3740,10 +3746,10 @@
           [COLUMNS.impact]: impact,
           [COLUMNS.action]: action,
           [COLUMNS.resolution]: resolution,
-          [COLUMNS.attendedBy]: attendedBy,
+          [COLUMNS.attendedBy]: 'Sample field team',
           [COLUMNS.raised]: raised,
           [COLUMNS.resolved]: resolved,
-          [COLUMNS.staff]: staff,
+          [COLUMNS.staff]: 'Sample crew',
           [COLUMNS.status]: status
         };
       });
@@ -3755,10 +3761,10 @@
       allRows = createDemoRows();
       headerMap = buildHeaderMap(allRows[0]);
       await showLoadedDashboard(
-        'Illustrative demo dataset',
-        'Synthetic sample data · 24 records',
+        'NIC installation demo (fictional data)',
+        'Fictional examples based on workbook issue patterns · 30 records',
         'Demo data ready',
-        'You are viewing fictional sample records. Upload a workbook to see your own data.'
+        'Fictional examples reflect common NIC installation issues and statuses. Upload your workbook to see your own records.'
       );
     }
 

@@ -77,7 +77,7 @@ This dashboard addresses those problems:
 
 - Drag-and-drop Excel upload
 - Browse/upload file controls
-- View Demo Data loads 24 clearly labeled fictional records through the same dashboard pipeline as an uploaded workbook
+- View Demo Data loads 30 clearly labeled fictional examples based on common NIC installation workbook issue patterns through the same dashboard pipeline as an uploaded workbook
 - `.xlsx` and `.xls` support
 - 25 MB maximum file size
 - Workbook format validation
@@ -132,7 +132,7 @@ This dashboard addresses those problems:
 - Responsive desktop, tablet, and mobile layouts
 - Guided four-step onboarding
 - Loading progress and validation states
-- Synthetic demo records for exploring dashboard behavior without a workbook
+- Synthetic demo records based on NIC installation issue types, field actions, resolutions, and statuses for exploring the dashboard without a workbook
 - Success and error toasts
 - Print/browser Save-as-PDF support
 - Reduced-motion support
