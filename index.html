@@ -464,6 +464,19 @@
       font-size: 10px;
     }
 
+    .upload-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .welcome-upload .demo-btn {
+      border-color: #cbdce9;
+      background: #ffffff;
+      color: #315a7d;
+    }
+
     .privacy-note {
       margin: 9px 0 0;
       color: #8295a5;
@@ -1982,6 +1995,12 @@
       transform: translateY(-1px);
     }
 
+    body.dark-theme .welcome-upload .demo-btn {
+      border-color: var(--ref-border);
+      background: var(--ref-surface2);
+      color: var(--ref-text2);
+    }
+
     body.dark-theme .table {
       border-color: var(--ref-border2);
     }
@@ -2912,7 +2931,10 @@
         <div class="upload-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 21h14"/></svg></div>
         <b>Drag &amp; drop the field activity Excel file here</b>
         <span>or browse for the file on your computer</span>
-        <button class="btn btn-primary" id="browseBtn" type="button">Browse Excel File</button>
+        <div class="upload-actions">
+          <button class="btn btn-primary" id="browseBtn" type="button">Browse Excel File</button>
+          <button class="btn demo-btn" id="viewDemoBtn" type="button">View Demo Data</button>
+        </div>
         <div><span>XLSX OR XLS &middot; MAXIMUM 25 MB</span></div>
       </div>
       <p class="privacy-note">&#128274; Your field activity file is processed locally and is never uploaded.</p>
@@ -2941,7 +2963,7 @@
         <h2 id="operationsHeading">Field operations overview</h2>
         <p>Monitor reported NIC installation issues, resolution progress, and the work still requiring field attention.</p>
       </div>
-      <span class="live-indicator"><i></i> Workbook view is live</span>
+      <span class="live-indicator"><i></i> Data view is live</span>
     </section>
 
     <section class="cards">
@@ -3608,6 +3630,28 @@
       return '';
     }
 
+    async function showLoadedDashboard(displayName, detail, toastTitle, toastMessage) {
+      setLoadStep('render', 82, 'Preparing issue dashboard', 'Building field issue cards, charts, and records.');
+      el('name').textContent = displayName;
+      el('filename').textContent = detail;
+      el('sub').textContent = `${formatNumber(allRows.length)} field records loaded.`;
+      el('reset').disabled = false;
+      el('headerFileName').textContent = displayName;
+      el('headerFileChip').style.display = 'flex';
+
+      populateStatusFilter();
+      currentPage = 1;
+      document.body.classList.add('loaded');
+      el('dashboardUpload').classList.remove('is-settled');
+      setLoadStep('ready', 100, 'Dashboard ready', 'Field installation issues are ready to review.');
+      render();
+      await new Promise(resolve => setTimeout(resolve, 220));
+      hideLoading();
+      clearTimeout(uploadBarTimer);
+      uploadBarTimer = setTimeout(() => el('dashboardUpload').classList.add('is-settled'), 2800);
+      showToast(toastTitle, toastMessage);
+    }
+
     async function loadWorkbook(file) {
       if (!file) return;
 
@@ -3643,29 +3687,79 @@
         }
         allRows = allRows.filter(row => toText(getField(row, COLUMNS.serial)) !== '');
 
-        setLoadStep('render', 82, 'Preparing issue dashboard', 'Building field issue cards, charts, and records.');
-        el('name').textContent = file.name;
-        el('filename').textContent = `Sheet used: "${sheetName}"`;
-        el('sub').textContent = `${formatNumber(allRows.length)} field records loaded.`;
-        el('reset').disabled = false;
-        el('headerFileName').textContent = file.name;
-        el('headerFileChip').style.display = 'flex';
-
-        populateStatusFilter();
-        currentPage = 1;
-        document.body.classList.add('loaded');
-        el('dashboardUpload').classList.remove('is-settled');
-        setLoadStep('ready', 100, 'Dashboard ready', 'Field installation issues are ready to review.');
-        render();
-        await new Promise(resolve => setTimeout(resolve, 220));
-        hideLoading();
-        clearTimeout(uploadBarTimer);
-        uploadBarTimer = setTimeout(() => el('dashboardUpload').classList.add('is-settled'), 2800);
-        showToast('Workbook ready', `${formatNumber(allRows.length)} field records are ready to review.`);
+        await showLoadedDashboard(
+          file.name,
+          `Sheet used: "${sheetName}"`,
+          'Workbook ready',
+          `${formatNumber(allRows.length)} field records are ready to review.`
+        );
       } catch (error) {
         hideLoading();
         showToast('Unable to load workbook', error.message || 'Please check the workbook format and try again.', 'error');
       }
+    }
+
+    function createDemoRows() {
+      const today = new Date();
+      const records = [
+        [2, 'Network Connectivity', 'Router commissioning', 'Intermittent connectivity after router commissioning', 'Portal access interrupted during peak hours', 'Re-seated uplink cable and checked signal levels', 'Stable connection confirmed during follow-up', 'A. Kumar', 1, 1, '2', 'Completed'],
+        [5, 'Power Supply', 'UPS installation', 'UPS battery does not retain charge during load test', 'Site equipment may shut down during power fluctuation', 'Logged battery readings and isolated the backup unit', 'Replacement battery requested from vendor', 'R. Das', 1, 0, '1', 'Pending'],
+        [9, 'Biometric Device', 'Device enrollment', 'Fingerprint reader is not detected by the workstation', 'User enrollment is delayed', 'Reinstalled device driver and tested another USB port', 'Device recognized; monitoring for recurrence', 'S. Devi', 1, 1, '1', 'In Progress'],
+        [13, 'Network Connectivity', 'LAN configuration', 'Network port is active but no DHCP address is assigned', 'Installation validation cannot complete', 'Verified switch port and escalated VLAN configuration', 'Awaiting network team confirmation', 'M. Singh', 1, 0, '2', 'In Progress'],
+        [18, 'Printer', 'Printer setup', 'Printer output has faded text on the right side', 'Printed forms are difficult to read', 'Cleaned print head and ran calibration page', 'Print quality restored', 'P. Nair', 1, 1, '1', 'Completed'],
+        [22, 'Workstation', 'Desktop configuration', 'Workstation restarts during software installation', 'Setup takes longer than planned', 'Checked event log and updated system firmware', 'System stable after firmware update', 'T. Roy', 1, 1, '2', 'Completed'],
+        [27, 'Power Supply', 'Earthing inspection', 'Earth resistance reading is above the recommended range', 'Electrical safety check cannot be signed off', 'Repeated measurement with calibrated tester', 'Site electrician visit has been scheduled', 'A. Kumar', 1, 0, '2', 'Pending'],
+        [31, 'Biometric Device', 'Device enrollment', 'Device clock drifts after a workstation restart', 'Attendance timestamps may be inaccurate', 'Enabled network time sync and recorded test results', 'Awaiting site review of the next-day readings', 'S. Devi', 1, 0, '1', 'Under Review'],
+        [36, 'Application', 'Application configuration', 'Application shows a blank dashboard after login', 'Operator cannot access installation records', 'Cleared cached session and checked service status', 'Application loaded; root cause being monitored', 'R. Das', 1, 1, '2', 'In Progress'],
+        [42, 'Network Connectivity', 'Wi-Fi coverage', 'Wireless signal drops near the records counter', 'Staff must move closer to the access point', 'Mapped signal strength at the counter and nearby rooms', 'Access point repositioning proposed', 'M. Singh', 1, 0, '2', 'Pending'],
+        [47, 'Printer', 'Printer setup', 'Printer is not listed after a workstation replacement', 'Daily reports cannot be printed locally', 'Checked network reachability and re-added printer queue', 'Printer queue restored and test page printed', 'P. Nair', 1, 1, '1', 'Completed'],
+        [53, 'Workstation', 'Peripheral setup', 'Keyboard keys intermittently fail during data entry', 'Record entry is slowed down', 'Tested spare keyboard and inspected USB connection', 'Spare keyboard installed', 'T. Roy', 1, 1, '1', 'Completed'],
+        [59, 'Application', 'Application configuration', 'User account cannot access the installation module', 'One operator cannot submit field updates', 'Verified role assignment with local administrator', 'Access review is pending approval', 'S. Devi', 1, 0, '1', 'On Hold'],
+        [64, 'Power Supply', 'UPS installation', 'UPS emits an alert when switching to battery mode', 'Backup operation needs validation', 'Captured alert code and tested with a reduced load', 'Vendor diagnostics requested', 'A. Kumar', 1, 0, '2', 'In Progress'],
+        [70, 'Network Connectivity', 'LAN configuration', 'Network cable connector is loose at the patch panel', 'Connection is unstable during testing', 'Re-terminated connector and secured cable routing', 'Connection verified across repeated tests', 'M. Singh', 1, 1, '1', 'Completed'],
+        [76, 'Biometric Device', 'Device enrollment', 'Enrollment takes several attempts for some users', 'Enrollment queue is moving slowly', 'Adjusted sensor placement and demonstrated cleaning steps', 'Staff feedback requested after routine use', 'S. Devi', 1, 0, '2', 'Under Review'],
+        [83, 'Workstation', 'Desktop configuration', 'Required browser update is blocked by limited disk space', 'Portal compatibility update is delayed', 'Removed temporary setup files and checked storage usage', 'Update completed and portal verified', 'T. Roy', 1, 1, '1', 'Completed'],
+        [90, 'Application', 'Data synchronization', 'New records are visible only after a manual refresh', 'Operators may not see the latest field updates', 'Checked sync interval and captured browser console details', 'Issue forwarded for application review', 'R. Das', 1, 0, '1', 'Pending'],
+        [98, 'Printer', 'Printer setup', 'Scanner feeder pulls multiple pages at once', 'Document digitization needs manual handling', 'Cleaned feed rollers and tested with mixed page sizes', 'Feeder working; monitor during normal workload', 'P. Nair', 1, 1, '1', 'In Progress'],
+        [107, 'Power Supply', 'Electrical inspection', 'Power socket is loose behind the installation desk', 'Equipment connection may be interrupted', 'Moved devices to a safe outlet and marked the socket', 'Repair awaiting facilities team', 'A. Kumar', 1, 0, '2', 'Pending'],
+        [116, 'Network Connectivity', 'Router commissioning', 'Router status light indicates repeated WAN reconnects', 'Remote support sessions are interrupted', 'Checked cable seating and collected uptime readings', 'Monitoring continues after provider escalation', 'M. Singh', 1, 0, '2', 'In Progress'],
+        [126, 'Workstation', 'Peripheral setup', 'Webcam image is too dark for remote verification', 'Remote checks take longer to complete', 'Adjusted camera position and checked available lighting', 'Lighting improvement recommended to site team', 'T. Roy', 0, 0, '1', 'Other'],
+        [137, 'Application', 'Application configuration', 'Session expires while a long installation form is open', 'Operators may need to re-enter form details', 'Reproduced with a sample form and documented steps', 'Awaiting application team assessment', 'R. Das', 1, 0, '1', 'Pending'],
+        [149, 'Biometric Device', 'Device enrollment', 'Biometric unit loses connection after prolonged idle time', 'Device availability is inconsistent', 'Checked cable seating and recorded idle-time behavior', 'Firmware review scheduled with the support team', 'S. Devi', 1, 0, '2', 'In Progress']
+      ];
+
+      return records.map((record, index) => {
+        const [daysAgo, classification, activity, description, impact, action, resolution, attendedBy, raised, resolved, staff, status] = record;
+        const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - daysAgo);
+        return {
+          [COLUMNS.serial]: `DEMO-${String(index + 1).padStart(3, '0')}`,
+          [COLUMNS.date]: date,
+          [COLUMNS.activity]: activity,
+          [COLUMNS.classification]: classification,
+          [COLUMNS.description]: description,
+          [COLUMNS.impact]: impact,
+          [COLUMNS.action]: action,
+          [COLUMNS.resolution]: resolution,
+          [COLUMNS.attendedBy]: attendedBy,
+          [COLUMNS.raised]: raised,
+          [COLUMNS.resolved]: resolved,
+          [COLUMNS.staff]: staff,
+          [COLUMNS.status]: status
+        };
+      });
+    }
+
+    async function loadDemoData() {
+      showLoading();
+      await new Promise(resolve => setTimeout(resolve, 120));
+      allRows = createDemoRows();
+      headerMap = buildHeaderMap(allRows[0]);
+      await showLoadedDashboard(
+        'Illustrative demo dataset',
+        'Synthetic sample data · 24 records',
+        'Demo data ready',
+        'You are viewing fictional sample records. Upload a workbook to see your own data.'
+      );
     }
 
     function closeRefreshDialog() {
@@ -4092,7 +4186,7 @@
       {
         selector: '.cards',
         title: 'Issue summary',
-        text: 'These cards total reported, resolved, completed, and pending issues from your workbook.'
+        text: 'These cards total reported, resolved, completed, and pending issues from the current dataset.'
       },
       {
         selector: '.grid',
@@ -4209,6 +4303,10 @@
     el('browseBtn').addEventListener('click', e => {
       e.stopPropagation();
       fileInput.click();
+    });
+    el('viewDemoBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      loadDemoData();
     });
     el('dashboardUploadBtn').addEventListener('click', () => fileInput.click());
     el('headerUploadBtn').addEventListener('click', () => fileInput.click());
