@@ -3177,6 +3177,7 @@
     // State
     // ---------------------------------------------------------------
     let allRows = [];        // full parsed dataset (one object per excel row)
+    let isDemoData = false;
     let filteredRows = [];   // rows after search + status filter
     let currentPage = 1;
     let classificationColorMap = {};
@@ -3636,6 +3637,10 @@
       el('filename').textContent = detail;
       el('sub').textContent = `${formatNumber(allRows.length)} field records loaded.`;
       el('reset').disabled = false;
+      el('reset').textContent = isDemoData ? '\u2190 Back to landing' : 'Clear Dashboard';
+      el('reset').title = isDemoData
+        ? 'Return to the landing page and clear demo data'
+        : 'Clear workbook data and return to the landing page';
       el('headerFileName').textContent = displayName;
       el('headerFileChip').style.display = 'flex';
 
@@ -3686,6 +3691,7 @@
           return;
         }
         allRows = allRows.filter(row => toText(getField(row, COLUMNS.serial)) !== '');
+        isDemoData = false;
 
         await showLoadedDashboard(
           file.name,
@@ -3760,6 +3766,7 @@
       await new Promise(resolve => setTimeout(resolve, 120));
       allRows = createDemoRows();
       headerMap = buildHeaderMap(allRows[0]);
+      isDemoData = true;
       await showLoadedDashboard(
         'NIC installation demo (fictional data)',
         'Fictional examples based on workbook issue patterns · 30 records',
@@ -3782,16 +3789,22 @@
 
       pendingWorkbookFile = file;
       fileInput.value = '';
+      refreshDialog.querySelector('p').textContent = isDemoData
+        ? 'Fictional demo records are currently shown. Uploading a workbook will replace them with your file data.'
+        : 'A workbook is already loaded. Uploading a new file will clear the current dashboard and replace it with the new data.';
       refreshDialog.classList.add('show');
     }
 
     function resetDashboard() {
       allRows = [];
       headerMap = {};
+      isDemoData = false;
       el('name').textContent = '\u21e7 Upload NIC field activity Excel file';
       el('sub').textContent = 'Dashboard starts at zero. Upload a workbook to analyze field installation issues.';
       el('filename').textContent = '';
       el('reset').disabled = true;
+      el('reset').textContent = 'Clear Dashboard';
+      el('reset').title = 'Clear workbook data and return to the landing page';
       el('search').value = '';
       el('statusFilter').innerHTML = '<option value="">All statuses</option>';
       fileInput.value = '';
